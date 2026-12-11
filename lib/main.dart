@@ -1,8 +1,16 @@
+<<<<<<< HEAD
+import 'package:flutter/material.dart';
+
+import 'app.dart';
+=======
 import 'package:material_ui/material_ui.dart';
+>>>>>>> origin/main
 
 void main() {
   runApp(const MyApp());
 }
+<<<<<<< HEAD
+=======
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -120,3 +128,4 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
+>>>>>>> origin/main
