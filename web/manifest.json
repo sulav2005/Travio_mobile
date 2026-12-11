@@ -1,6 +1,11 @@
 {
+<<<<<<< HEAD
     "name": "new_app_travio",
     "short_name": "new_app_travio",
+=======
+    "name": "travio",
+    "short_name": "travio",
+>>>>>>> origin/main
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

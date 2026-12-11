@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # new_app_travio
 
 A new Flutter project.
@@ -15,3 +16,7 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# Travio_mobile
+Github repository for travio which is a travel according to your vibe, mood etc based application
+>>>>>>> origin/main

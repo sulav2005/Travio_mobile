@@ -89,6 +89,7 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
+<<<<<<< HEAD
             VALUE "CompanyName", "com.example" "\0"
             VALUE "FileDescription", "new_app_travio" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
@@ -96,6 +97,15 @@ BEGIN
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
             VALUE "OriginalFilename", "new_app_travio.exe" "\0"
             VALUE "ProductName", "new_app_travio" "\0"
+=======
+            VALUE "CompanyName", "com.travio" "\0"
+            VALUE "FileDescription", "travio" "\0"
+            VALUE "FileVersion", VERSION_AS_STRING "\0"
+            VALUE "InternalName", "travio" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.travio. All rights reserved." "\0"
+            VALUE "OriginalFilename", "travio.exe" "\0"
+            VALUE "ProductName", "travio" "\0"
+>>>>>>> origin/main
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
