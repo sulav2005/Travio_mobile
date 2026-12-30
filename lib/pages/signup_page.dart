@@ -20,13 +20,17 @@ class SignupScreen extends StatelessWidget {
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 30,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            const SizedBox(height: 60),
+            const SizedBox(height: 20),
             const Text(
               'Create an account',
-              style: TextStyle(color: Colors.white, fontSize: 28),
+              style: TextStyle(
+                fontFamily: 'Inter',
+                color: Colors.white,
+                fontSize: 32,
+              ),
             ),
             const Text(
               'Your next adventure starts here.',
@@ -34,48 +38,43 @@ class SignupScreen extends StatelessWidget {
             ),
             const SizedBox(height: 30),
 
-            const Text('Full name', style: TextStyle(color: Colors.white)),
-            const SizedBox(height: 8),
-            const TextField(
-              style: TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: 'Enter your full name',
-                hintStyle: TextStyle(color: Colors.white54),
-                filled: true,
-                fillColor: AppColors.field,
-                border: OutlineInputBorder(),
+            _field('First Name', 'Enter your first name'),
+            _field('Last Name', 'Enter your last name'),
+            _field('Age', 'Enter your age', type: TextInputType.number),
+            _labelled(
+              'Gender',
+              DropdownButtonFormField<String>(
+                decoration: _decoration(),
+                hint: const Text(
+                  'Select your gender',
+                  style: TextStyle(color: Colors.white54),
+                ),
+                dropdownColor: AppColors.field,
+                style: const TextStyle(color: Colors.white),
+                items: [
+                  for (final gender in [
+                    'Female',
+                    'Male',
+                    'Other',
+                    'Prefer not to say',
+                  ])
+                    DropdownMenuItem(value: gender, child: Text(gender)),
+                ],
+                onChanged: (value) {},
               ),
             ),
-            const SizedBox(height: 20),
-
-            const Text('Email', style: TextStyle(color: Colors.white)),
-            const SizedBox(height: 8),
-            const TextField(
-              style: TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: 'Enter your Email',
-                hintStyle: TextStyle(color: Colors.white54),
-                filled: true,
-                fillColor: AppColors.field,
-                border: OutlineInputBorder(),
-              ),
+            _field(
+              'Phone Number',
+              'Enter your phone number',
+              type: TextInputType.phone,
             ),
-            const SizedBox(height: 20),
-
-            const Text('Password', style: TextStyle(color: Colors.white)),
-            const SizedBox(height: 8),
-            const TextField(
-              obscureText: true,
-              style: TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: 'Create a password',
-                hintStyle: TextStyle(color: Colors.white54),
-                filled: true,
-                fillColor: AppColors.field,
-                border: OutlineInputBorder(),
-              ),
+            _field(
+              'Email',
+              'Enter your email',
+              type: TextInputType.emailAddress,
             ),
-            const SizedBox(height: 30),
+            _field('Password', 'Create a password', hide: true),
+            const SizedBox(height: 10),
 
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -88,13 +87,11 @@ class SignupScreen extends StatelessWidget {
                 style: TextStyle(color: AppColors.dark),
               ),
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 24),
 
             Center(
               child: TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
+                onPressed: () => Navigator.pop(context),
                 child: const Text(
                   'Already have an account? Log in',
                   style: TextStyle(color: Colors.white),
@@ -103,6 +100,50 @@ class SignupScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  // Shared style for all inputs
+  InputDecoration _decoration([String? hint]) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: Colors.white54),
+      filled: true,
+      fillColor: AppColors.field,
+      border: const OutlineInputBorder(),
+    );
+  }
+
+  // A label with an input below it
+  Widget _labelled(String label, Widget input) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(color: Colors.white)),
+          const SizedBox(height: 8),
+          input,
+        ],
+      ),
+    );
+  }
+
+  // A labelled text box
+  Widget _field(
+    String label,
+    String hint, {
+    TextInputType? type,
+    bool hide = false,
+  }) {
+    return _labelled(
+      label,
+      TextField(
+        keyboardType: type,
+        obscureText: hide,
+        style: const TextStyle(color: Colors.white),
+        decoration: _decoration(hint),
       ),
     );
   }
