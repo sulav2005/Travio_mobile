@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/app_colors.dart';
-import '../../onboarding/views/onboarding_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:new_app_travio/pages/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

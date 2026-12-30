@@ -1,11 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_colors.dart';
-import '../../signup/views/signup_screen.dart';
-import '../../dashboard/views/dashboard_screen.dart';
 
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+class SignupScreen extends StatelessWidget {
+  const SignupScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +14,7 @@ class LoginScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 80),
+            const SizedBox(height: 60),
             const Text(
               'travio',
               style: TextStyle(
@@ -25,16 +23,30 @@ class LoginScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 80),
+            const SizedBox(height: 60),
             const Text(
-              'Welcome back',
+              'Create an account',
               style: TextStyle(color: Colors.white, fontSize: 28),
             ),
             const Text(
-              'Log in to your next hangout.',
+              'Your next adventure starts here.',
               style: TextStyle(color: Colors.white70),
             ),
             const SizedBox(height: 30),
+
+            const Text('Full name', style: TextStyle(color: Colors.white)),
+            const SizedBox(height: 8),
+            const TextField(
+              style: TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                hintText: 'Enter your full name',
+                hintStyle: TextStyle(color: Colors.white54),
+                filled: true,
+                fillColor: AppColors.field,
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 20),
 
             const Text('Email', style: TextStyle(color: Colors.white)),
             const SizedBox(height: 8),
@@ -56,19 +68,11 @@ class LoginScreen extends StatelessWidget {
               obscureText: true,
               style: TextStyle(color: Colors.white),
               decoration: InputDecoration(
-                hintText: 'Enter your password',
+                hintText: 'Create a password',
                 hintStyle: TextStyle(color: Colors.white54),
                 filled: true,
                 fillColor: AppColors.field,
                 border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 10),
-            const Align(
-              alignment: Alignment.centerRight,
-              child: Text(
-                'Forgot password?',
-                style: TextStyle(color: Colors.white),
               ),
             ),
             const SizedBox(height: 30),
@@ -78,33 +82,21 @@ class LoginScreen extends StatelessWidget {
                 backgroundColor: AppColors.lavender,
                 minimumSize: const Size(double.infinity, 50),
               ),
-              onPressed: () {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const DashboardScreen(),
-                  ),
-                );
-              },
+              onPressed: () {},
               child: const Text(
-                'Log in',
+                'Create account',
                 style: TextStyle(color: AppColors.dark),
               ),
             ),
-            const SizedBox(height: 60),
+            const SizedBox(height: 40),
 
             Center(
               child: TextButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SignupScreen(),
-                    ),
-                  );
+                  Navigator.pop(context);
                 },
                 child: const Text(
-                  'New to Travio? Sign up',
+                  'Already have an account? Log in',
                   style: TextStyle(color: Colors.white),
                 ),
               ),

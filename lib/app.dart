@@ -1,15 +1,16 @@
-import 'package:flutter/material.dart';
-
-import 'features/splash/views/splash_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:new_app_travio/pages/splash_screen_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
+      title: 'Travio',
+      theme: ThemeData(useMaterial3: true, fontFamily: 'Poppins'),
+      home: const SplashScreen(),
     );
   }
 }
