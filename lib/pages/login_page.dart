@@ -28,7 +28,11 @@ class LoginScreen extends StatelessWidget {
             const SizedBox(height: 80),
             const Text(
               'Welcome back',
-              style: TextStyle(color: Colors.white, fontSize: 28),
+              style: TextStyle(
+                fontFamily: 'Italiana',
+                color: Colors.white,
+                fontSize: 28,
+              ),
             ),
             const Text(
               'Log in to your next hangout.',

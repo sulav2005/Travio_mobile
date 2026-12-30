@@ -9,7 +9,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Travio',
-      theme: ThemeData(useMaterial3: true, fontFamily: 'Poppins'),
+      theme: ThemeData(fontFamily: 'Inter'),
       home: const SplashScreen(),
     );
   }
