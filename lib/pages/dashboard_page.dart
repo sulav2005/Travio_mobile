@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app_travio/pages/bottom/explore_page.dart';
 import 'package:new_app_travio/pages/bottom/favourites_page.dart';
+import 'package:new_app_travio/pages/bottom/home_page.dart';
 import 'package:new_app_travio/pages/bottom/my_trips_page.dart';
 import 'package:new_app_travio/pages/bottom/profile_page.dart';
 
